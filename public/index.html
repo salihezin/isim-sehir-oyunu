@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İsim Şehir Oyunu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- İSİM GİRİŞ EKRANI (tam sayfa, layout dışında) -->
+<section id="screen-join" class="screen active center-page">
+  <div class="card">
+    <h1>🎯 İsim Şehir</h1>
+    <p class="subtitle">Aynı ağdaki arkadaşlarınla oyna</p>
+    <input id="nameInput" type="text" placeholder="İsmini yaz..." maxlength="20" autocomplete="off">
+    <button id="joinBtn" class="btn-primary">Katıl</button>
+    <p id="joinError" class="error"></p>
+  </div>
+</section>
+
+<div id="layout" class="hidden">
+  <main id="main">
+
+    <!-- LOBİ -->
+    <section id="screen-lobby" class="screen">
+      <div class="card wide">
+        <h2>Oyuncular</h2>
+        <ul id="playerListLobby" class="player-list"></ul>
+        <p id="minPlayersMsg" class="hint"></p>
+        <div id="hostControls" class="hidden">
+          <button id="startGameBtn" class="btn-primary">Oyunu Başlat</button>
+        </div>
+        <div id="waitingMsg" class="hint">Jürinin oyunu başlatmasını bekliyorsun...</div>
+      </div>
+    </section>
+
+    <!-- HARF ÇEKME -->
+    <section id="screen-draw" class="screen">
+      <div class="card wide center">
+        <h2>Harf Bekleniyor</h2>
+        <div id="drawLetterBox" class="draw-letter-box">?</div>
+        <button id="drawBtn" class="btn-primary hidden">Harfi Ver</button>
+        <p id="drawWaitMsg" class="hint">Jürinin harfi vermesini bekliyorsun...</p>
+        <p id="drawDoneMsg" class="hint hidden">Tüm harfler kullanıldı. Oyun bitmek üzere!</p>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section id="screen-form" class="screen">
+      <div class="card wide">
+        <div class="form-header">
+          <span class="big-letter" id="formLetter">F</span>
+          <span id="countdownBadge" class="countdown-badge hidden"></span>
+        </div>
+        <div id="formFields" class="form-fields"></div>
+        <button id="finishBtn" class="btn-primary">Bitirdim</button>
+        <p id="finishedByMsg" class="hint"></p>
+      </div>
+    </section>
+
+    <!-- PUANLAMA (kategori kategori) -->
+    <section id="screen-scoring" class="screen">
+      <div class="card wide">
+        <div class="scoring-header">
+          <h2 id="scoringCategoryTitle">İsim</h2>
+          <span id="scoringProgress" class="scoring-progress"></span>
+        </div>
+        <div id="scoringRows"></div>
+        <div id="juryScoringControls" class="hidden">
+          <button id="nextCategoryBtn" class="btn-primary">Sonraki Kategori</button>
+        </div>
+        <p id="scoringWaitMsg" class="hint">Jüri puanlıyor...</p>
+      </div>
+    </section>
+
+    <!-- OYUN SONU -->
+    <section id="screen-gameover" class="screen">
+      <div class="card wide center">
+        <h2>🏆 Oyun Bitti!</h2>
+        <div id="finalScoreboard"></div>
+        <button id="resetBtn" class="btn-primary hidden">Yeni Oyun Kur</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SAĞ SABİT SKOR TABLOSU -->
+  <aside id="sidebar">
+    <h3>Skor Tablosu</h3>
+    <ul id="scoreSidebarList" class="score-sidebar-list"></ul>
+    <div id="juryTransferBox" class="hidden">
+      <label for="juryTransferSelect">Jüriliği devret</label>
+      <select id="juryTransferSelect"></select>
+      <button id="juryTransferBtn" class="btn-secondary">Devret</button>
+    </div>
+    <button id="historyBtn" class="btn-secondary">Geçmişim</button>
+  </aside>
+</div>
+
+<!-- GEÇMİŞ MODALI -->
+<div id="historyModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Geçmişim</h3>
+      <button id="closeHistoryBtn" class="btn-close">✕</button>
+    </div>
+    <div id="historyContent"></div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>

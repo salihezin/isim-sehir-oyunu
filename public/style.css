@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #14142B;
+  --surface: #1F1F3D;
+  --surface-2: #292954;
+  --gold: #F5B942;
+  --gold-dark: #C98F1F;
+  --pink: #FF5D8F;
+  --green: #4ECD8B;
+  --text: #F4F1EA;
+  --text-muted: #A8A8C4;
+  --border: #34345E;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(245, 185, 66, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(255, 93, 143, 0.08), transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+
+.hidden { display: none !important; }
+
+/* ---- Giriş ekranı (tam sayfa) ---- */
+.center-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.35s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+.card.wide { max-width: 640px; margin: 0 auto; }
+.card.center { text-align: center; }
+
+h1 {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+  color: var(--gold);
+  text-align: center;
+}
+h2 {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin: 0 0 20px;
+  color: var(--text);
+}
+h3 {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0 0 14px;
+  color: var(--gold);
+}
+.subtitle { text-align: center; color: var(--text-muted); margin: 0 0 28px; font-size: 0.95rem; }
+
+input[type="text"] {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input[type="text"]:focus { border-color: var(--gold); }
+input[type="text"]:disabled { opacity: 0.5; }
+
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  margin: 6px 0 10px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: var(--gold);
+  color: #1A1A2E;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: 'Baloo 2', sans-serif;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s, opacity 0.15s;
+}
+.btn-primary:hover:not(:disabled) { background: #FFC85E; transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-secondary {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-secondary:hover { border-color: var(--pink); color: var(--pink); }
+
+.error { color: var(--pink); text-align: center; min-height: 18px; font-size: 0.9rem; }
+.hint { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: 14px; }
+
+/* ---- Layout: sidebar + main ---- */
+#layout {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 20px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px;
+  align-items: start;
+}
+#sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  position: sticky;
+  top: 24px;
+}
+
+@media (max-width: 800px) {
+  #layout { grid-template-columns: 1fr; }
+  #sidebar { position: static; order: 2; }
+  #main { order: 1; }
+}
+
+/* ---- Oyuncu listesi ---- */
+.player-list, .score-sidebar-list { list-style: none; padding: 0; margin: 0 0 12px; }
+.player-list li, .score-sidebar-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  margin-bottom: 7px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.badge-jury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  margin-left: 6px;
+  flex-shrink: 0;
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 9px; flex-shrink: 0; }
+.dot.offline { background: #555; }
+.name-wrap { display: flex; align-items: center; overflow: hidden; }
+.name-wrap .pname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.score-sidebar-list .rank { color: var(--text-muted); margin-right: 8px; font-family: 'Baloo 2', sans-serif; }
+.score-sidebar-list .total { color: var(--gold); font-family: 'Baloo 2', sans-serif; }
+.me { border: 1.5px solid var(--gold); }
+.me .pname { font-weight: 800; }
+
+/* ---- Harf çekme ---- */
+.draw-letter-box {
+  width: 160px;
+  height: 160px;
+  margin: 10px auto 26px;
+  border-radius: 24px;
+  background: var(--surface-2);
+  border: 4px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  box-shadow: 0 0 40px rgba(245,185,66,0.2);
+}
+.draw-letter-box.spinning { animation: shake 0.12s infinite; }
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+/* ---- Form ---- */
+.form-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.big-letter {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--gold);
+  background: var(--surface-2);
+  min-width: 72px;
+  height: 72px;
+  padding: 0 16px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.countdown-badge {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--pink);
+  background: rgba(255,93,143,0.12);
+  border: 2px solid var(--pink);
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.form-fields { margin-bottom: 18px; }
+.form-field { margin-bottom: 12px; }
+.form-field label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600; }
+
+/* ---- Puanlama ---- */
+.scoring-header { display: flex; align-items: baseline; justify-content: space-between; }
+.scoring-progress { color: var(--text-muted); font-size: 0.85rem; }
+.scoring-row {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.scoring-row-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.scoring-row-name { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.scoring-row-answer { font-size: 1.1rem; font-family: 'Baloo 2', sans-serif; color: var(--gold); margin-bottom: 10px; min-height: 1.4em; }
+.scoring-row-answer.empty { color: var(--text-muted); font-family: 'Inter', sans-serif; font-size: 0.9rem; }
+.away-badge {
+  font-size: 0.72rem;
+  color: var(--pink);
+  background: rgba(255,93,143,0.12);
+  border: 1px solid var(--pink);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.score-buttons { display: flex; gap: 8px; }
+.score-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+.score-btn.active { background: var(--gold); border-color: var(--gold); color: #1A1A2E; }
+.score-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.score-locked-badge {
+  font-family: 'Baloo 2', sans-serif;
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ---- Skor tablosu / oyun sonu ---- */
+.score-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+.score-table th, .score-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+.score-table th { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.score-table td.rank { color: var(--gold); font-family: 'Baloo 2', sans-serif; font-weight: 700; }
+.score-table td.total { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--green); }
+
+/* ---- Modal (Geçmişim) ---- */
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.btn-close { background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; }
+.history-slot-group { margin-bottom: 14px; }
+.history-slot-group h4 { font-family: 'Baloo 2', sans-serif; color: var(--gold); margin: 0 0 6px; }
+.history-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.history-item span.pts { color: var(--green); font-family: 'Baloo 2', sans-serif; }
+
+@media (max-width: 480px) {
+  .card { padding: 22px 18px; }
+  h1 { font-size: 1.9rem; }
+  .draw-letter-box { width: 130px; height: 130px; font-size: 2.6rem; }
+}
